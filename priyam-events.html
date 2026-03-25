@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priyam Events Planner — Kerala's Finest Celebrations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --saffron: #C8860A;
+  --saffron-light: #E8A020;
+  --saffron-pale: #F5C84A;
+  --leaf: #2D5A27;
+  --leaf-dark: #1A3A16;
+  --leaf-light: #3D7A35;
+  --cream: #F5EDD6;
+  --cream-dark: #EAD9B8;
+  --maroon: #7B1C2E;
+  --maroon-dark: #5A1220;
+  --ink: #1A1209;
+  --ink-soft: #2E2012;
+  --gold-shimmer: linear-gradient(90deg, #C8860A, #F5C84A, #C8860A, #E8A020, #F5C84A);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); overflow-x: hidden; }
+
+.section-container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+.serif { font-family: 'Cormorant Garamond', serif; }
+
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-50px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(50px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* KOLAM DIVIDER */
+.kolam-divider { display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 2rem 0; }
+.kolam-divider::before, .kolam-divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--saffron), transparent); }
+.kolam-center { display: flex; align-items: center; gap: 0.5rem; color: var(--saffron); }
+.kolam-diamond { width: 8px; height: 8px; background: var(--saffron); transform: rotate(45deg); }
+.kolam-circle { width: 10px; height: 10px; border: 2px solid var(--saffron); border-radius: 50%; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; transition: background 0.4s ease, box-shadow 0.4s ease; }
+nav.scrolled { background: rgba(26, 18, 9, 0.95); backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+.nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--cream); text-decoration: none; letter-spacing: 0.02em; }
+.nav-logo span { color: var(--saffron); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { color: var(--cream); text-decoration: none; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.85; transition: opacity 0.2s; }
+.nav-links a:hover { opacity: 1; color: var(--saffron-pale); }
+.nav-cta { background: var(--saffron) !important; color: var(--ink) !important; padding: 0.5rem 1.25rem; border-radius: 2px; opacity: 1 !important; font-weight: 600 !important; }
+.nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--cream); transition: all 0.3s; }
+.mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(26, 18, 9, 0.98); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--cream); text-decoration: none; font-weight: 500; }
+.mobile-menu a:hover { color: var(--saffron); }
+.mobile-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; color: var(--cream); font-size: 2rem; cursor: pointer; }
+
+/* HERO */
+#hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; background: var(--leaf-dark); }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 30%, rgba(200, 134, 10, 0.18) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(45, 90, 39, 0.6) 0%, transparent 50%), radial-gradient(ellipse at 90% 90%, rgba(123, 28, 46, 0.25) 0%, transparent 40%), linear-gradient(160deg, #0D2A0A 0%, #1A3A16 30%, #1A1209 70%, #2A0E0E 100%); }
+.hero-leaves { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.leaf-shape { position: absolute; opacity: 0.12; }
+.leaf-shape:nth-child(1) { right: -80px; top: -80px; width: 400px; height: 400px; border-radius: 0 200px 0 200px; background: var(--leaf); }
+.leaf-shape:nth-child(2) { right: -120px; top: -120px; width: 600px; height: 600px; border-radius: 0 300px 0 300px; background: transparent; border: 1px solid rgba(45, 90, 39, 0.4); }
+.leaf-shape:nth-child(3) { left: -100px; bottom: -100px; width: 300px; height: 300px; border-radius: 150px 0 150px 0; background: var(--maroon); opacity: 0.08; }
+.particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.particle { position: absolute; border-radius: 50%; animation: floatParticle linear infinite; opacity: 0; }
+@keyframes floatParticle { 0% { transform: translateY(0) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 0.6; } 100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; } }
+.hero-content { position: relative; z-index: 2; padding: 7rem 1.5rem 5rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+.hero-eyebrow { font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--saffron); font-weight: 500; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; opacity: 0; animation: fadeInUp 0.8s ease 0.3s forwards; }
+.hero-eyebrow::before { content: ''; width: 40px; height: 1px; background: var(--saffron); }
+.hero-headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 8vw, 7rem); font-weight: 600; color: var(--cream); line-height: 1.05; margin-bottom: 1.5rem; opacity: 0; animation: fadeInUp 1s ease 0.5s forwards; }
+.gold-word { display: inline-block; background: var(--gold-shimmer); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: shimmer 4s linear infinite; }
+@keyframes shimmer { to { background-position: 200% center; } }
+.hero-sub { font-size: clamp(1rem, 2vw, 1.25rem); color: rgba(245, 237, 214, 0.75); max-width: 520px; line-height: 1.7; margin-bottom: 2.5rem; font-weight: 300; opacity: 0; animation: fadeInUp 1s ease 0.7s forwards; }
+.hero-sub strong { color: var(--saffron-pale); font-weight: 500; }
+.hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeInUp 1s ease 0.9s forwards; }
+.btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--saffron); color: var(--ink); padding: 0.875rem 2rem; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.05em; text-decoration: none; border-radius: 2px; transition: all 0.3s ease; border: 2px solid var(--saffron); }
+.btn-primary:hover { background: transparent; color: var(--saffron); }
+.btn-secondary { display: inline-flex; align-items: center; gap: 0.5rem; background: transparent; color: var(--cream); padding: 0.875rem 2rem; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.9rem; letter-spacing: 0.05em; text-decoration: none; border-radius: 2px; border: 1px solid rgba(245, 237, 214, 0.3); transition: all 0.3s ease; }
+.btn-secondary:hover { border-color: var(--saffron); color: var(--saffron); }
+.hero-stats { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(26, 18, 9, 0.6); backdrop-filter: blur(10px); border-top: 1px solid rgba(200, 134, 10, 0.2); z-index: 3; opacity: 0; animation: fadeInUp 1s ease 1.1s forwards; }
+.hero-stats-inner { max-width: 1200px; margin: 0 auto; padding: 1.25rem 1.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.hero-stat { text-align: center; padding: 0.5rem; border-right: 1px solid rgba(200, 134, 10, 0.15); }
+.hero-stat:last-child { border-right: none; }
+.hero-stat-number { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; font-weight: 700; color: var(--saffron); display: block; }
+.hero-stat-label { font-size: 0.7rem; color: rgba(245, 237, 214, 0.6); text-transform: uppercase; letter-spacing: 0.1em; }
+.scroll-indicator { position: absolute; bottom: 110px; right: 2rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; color: rgba(245, 237, 214, 0.4); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; writing-mode: vertical-rl; opacity: 0; animation: fadeInUp 1s ease 1.3s forwards; }
+.scroll-line { width: 1px; height: 50px; background: linear-gradient(to bottom, rgba(200, 134, 10, 0.6), transparent); animation: scrollPulse 2s ease infinite; }
+@keyframes scrollPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+/* SECTION LABELS */
+.section-label { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--saffron); font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
+.section-label::before { content: ''; width: 30px; height: 1px; background: var(--saffron); }
+
+/* WHY PRIYAM */
+#why { background: var(--cream); padding: 6rem 0; position: relative; overflow: hidden; }
+#why::before { content: ''; position: absolute; top: -2px; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, transparent, var(--saffron), var(--maroon), var(--saffron), transparent); }
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.why-left { position: sticky; top: 6rem; }
+.why-headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 600; color: var(--ink); line-height: 1.1; margin-bottom: 1.5rem; }
+.why-headline em { font-style: italic; color: var(--maroon); }
+.why-body { font-size: 1rem; color: var(--ink-soft); line-height: 1.8; opacity: 0.8; margin-bottom: 2rem; }
+.pull-quote { background: var(--ink); color: var(--cream); padding: 2rem; border-left: 4px solid var(--saffron); margin: 2rem 0; position: relative; }
+.pull-quote::before { content: '"'; font-family: 'Cormorant Garamond', serif; font-size: 6rem; color: var(--saffron); opacity: 0.3; position: absolute; top: -1rem; left: 1rem; line-height: 1; }
+.pull-quote-text { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-style: italic; line-height: 1.6; position: relative; z-index: 1; }
+.pull-quote-attr { font-size: 0.8rem; color: var(--saffron); margin-top: 0.75rem; letter-spacing: 0.05em; }
+.why-right { display: flex; flex-direction: column; gap: 2rem; }
+.stat-editorial { display: flex; flex-direction: column; gap: 1.5rem; }
+.stat-item { display: flex; align-items: flex-start; gap: 1.5rem; padding: 1.5rem; background: white; border: 1px solid rgba(200, 134, 10, 0.15); position: relative; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.stat-item:hover { transform: translateX(4px); box-shadow: -4px 0 0 var(--saffron), 4px 4px 20px rgba(0,0,0,0.08); }
+.stat-num { font-family: 'Cormorant Garamond', serif; font-size: 4rem; font-weight: 700; color: var(--saffron); line-height: 1; flex-shrink: 0; }
+.stat-desc { padding-top: 0.5rem; }
+.stat-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--ink); margin-bottom: 0.25rem; }
+.stat-text { font-size: 0.875rem; color: var(--ink-soft); opacity: 0.75; line-height: 1.6; }
+.signature-badge { background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%); color: var(--cream); padding: 1.75rem; position: relative; overflow: hidden; }
+.signature-badge::after { content: ''; position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; border-radius: 50%; background: rgba(200, 134, 10, 0.15); }
+.signature-eyebrow { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--saffron-pale); margin-bottom: 0.5rem; }
+.signature-name { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; font-weight: 600; margin-bottom: 0.5rem; }
+.signature-desc { font-size: 0.875rem; opacity: 0.75; line-height: 1.6; }
+
+/* SERVICES */
+#services { background: var(--ink); padding: 6rem 0; position: relative; overflow: hidden; }
+.services-bg-pattern { position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(200, 134, 10, 0.03) 39px, rgba(200, 134, 10, 0.03) 40px), repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(200, 134, 10, 0.03) 39px, rgba(200, 134, 10, 0.03) 40px); }
+.services-header { text-align: center; margin-bottom: 4rem; }
+.services-headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 600; color: var(--cream); margin-top: 0.5rem; }
+.services-headline em { font-style: italic; color: var(--saffron); }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(200, 134, 10, 0.15); border: 1px solid rgba(200, 134, 10, 0.15); }
+.service-card { background: var(--ink-soft); padding: 2.5rem 2rem; position: relative; overflow: hidden; transition: background 0.4s ease; cursor: default; }
+.service-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--saffron); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover { background: rgba(45, 90, 39, 0.2); }
+.service-number { font-family: 'Cormorant Garamond', serif; font-size: 4rem; font-weight: 700; color: rgba(200, 134, 10, 0.12); line-height: 1; margin-bottom: -1rem; display: block; }
+.service-icon { font-size: 1.75rem; margin-bottom: 1rem; display: block; }
+.service-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--cream); margin-bottom: 0.75rem; line-height: 1.2; }
+.service-desc { font-size: 0.875rem; color: rgba(245, 237, 214, 0.6); line-height: 1.7; }
+.service-tag { display: inline-block; margin-top: 1.25rem; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--saffron); border: 1px solid rgba(200, 134, 10, 0.3); padding: 0.25rem 0.75rem; }
+.service-card-wide { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; }
+
+/* FOOD */
+#food { background: var(--cream-dark); padding: 6rem 0; position: relative; }
+#food::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23C8860A' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+.food-header { text-align: center; margin-bottom: 4rem; position: relative; z-index: 1; }
+.food-headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 300; color: var(--ink); line-height: 1.1; margin-bottom: 1rem; }
+.food-headline strong { font-weight: 700; font-style: italic; color: var(--maroon); }
+.food-subhead { font-size: 1rem; color: var(--ink-soft); opacity: 0.65; max-width: 480px; margin: 0 auto; line-height: 1.7; }
+
+/* Payasam hero */
+.payasam-hero { position: relative; z-index: 1; background: var(--ink); padding: 4rem; margin-bottom: 3rem; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.payasam-hero::before { content: ''; position: absolute; top: 50%; left: 35%; transform: translate(-50%, -50%); width: 400px; height: 400px; background: radial-gradient(ellipse, rgba(200, 134, 10, 0.35) 0%, rgba(200, 134, 10, 0.1) 40%, transparent 70%); pointer-events: none; }
+.payasam-illustration { display: flex; align-items: center; justify-content: center; position: relative; height: 280px; }
+.payasam-bowl-outer { position: relative; width: 220px; height: 220px; }
+.payasam-glow { position: absolute; inset: -20px; border-radius: 50%; background: radial-gradient(ellipse, rgba(200, 134, 10, 0.5) 0%, rgba(200, 134, 10, 0.2) 40%, transparent 70%); animation: glowPulse 3s ease-in-out infinite; }
+@keyframes glowPulse { 0%, 100% { opacity: 0.7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+.payasam-bowl { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 200px; height: 130px; background: linear-gradient(160deg, #8B6914 0%, #5A4210 60%, #3A2A08 100%); border-radius: 0 0 100px 100px; overflow: hidden; }
+.payasam-liquid { position: absolute; top: 0; left: 0; right: 0; height: 60%; background: linear-gradient(180deg, rgba(245, 200, 74, 0.95) 0%, rgba(232, 160, 32, 0.9) 40%, rgba(200, 134, 10, 0.85) 100%); animation: liquidShimmer 4s ease-in-out infinite; }
+@keyframes liquidShimmer { 0%, 100% { opacity: 0.9; } 50% { opacity: 1; } }
+.payasam-liquid::before { content: ''; position: absolute; top: 4px; left: 10px; right: 10px; height: 3px; background: rgba(255, 255, 255, 0.3); border-radius: 50%; }
+.payasam-rim { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 210px; height: 30px; background: linear-gradient(180deg, #A07820 0%, #7A5A10 100%); border-radius: 50%; border: 2px solid rgba(200, 134, 10, 0.4); }
+.payasam-plate { position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 240px; height: 20px; background: linear-gradient(180deg, #C8A000 0%, #9A7800 100%); border-radius: 50%; box-shadow: 0 4px 20px rgba(200, 160, 0, 0.4); }
+.garnish { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #8B4513; top: -5px; }
+.garnish:nth-child(1) { left: 30%; background: #DAA520; }
+.garnish:nth-child(2) { left: 50%; background: #8B4513; }
+.garnish:nth-child(3) { left: 65%; background: #228B22; width: 6px; height: 6px; }
+.payasam-content { position: relative; z-index: 1; }
+.payasam-label { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--saffron); margin-bottom: 1rem; }
+.payasam-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 700; color: var(--cream); line-height: 1.1; margin-bottom: 1.25rem; }
+.payasam-title em { display: block; font-size: 0.6em; font-style: italic; font-weight: 300; color: var(--saffron-pale); }
+.payasam-desc { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: rgba(245, 237, 214, 0.8); line-height: 1.7; font-style: italic; margin-bottom: 1.5rem; }
+.payasam-review { font-size: 0.875rem; color: rgba(245, 237, 214, 0.55); border-left: 2px solid var(--saffron); padding-left: 1rem; line-height: 1.6; font-style: italic; }
+
+.menu-spread { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; position: relative; z-index: 1; }
+.menu-item { background: white; padding: 1.5rem; border-bottom: 3px solid transparent; transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; position: relative; }
+.menu-item:hover { border-color: var(--saffron); transform: translateY(-4px); box-shadow: 0 8px 30px rgba(200, 134, 10, 0.12); }
+.menu-item-emoji { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+.menu-item-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--ink); margin-bottom: 0.5rem; }
+.menu-item-desc { font-size: 0.8rem; color: var(--ink-soft); opacity: 0.65; line-height: 1.6; }
+.menu-badge { position: absolute; top: 1rem; right: 1rem; width: 8px; height: 8px; border-radius: 50%; background: var(--saffron); }
+.hygiene-pledge { position: relative; z-index: 1; background: var(--leaf); padding: 2rem; display: flex; align-items: center; gap: 2rem; margin-top: 2rem; }
+.hygiene-icon { font-size: 3rem; flex-shrink: 0; }
+.hygiene-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--cream); margin-bottom: 0.25rem; }
+.hygiene-text { font-size: 0.875rem; color: rgba(245, 237, 214, 0.75); line-height: 1.6; }
+
+/* REVIEWS */
+#reviews { background: var(--ink); padding: 6rem 0; position: relative; overflow: hidden; }
+.reviews-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 10% 50%, rgba(123, 28, 46, 0.15) 0%, transparent 50%), radial-gradient(ellipse at 90% 20%, rgba(45, 90, 39, 0.1) 0%, transparent 40%); }
+.reviews-header { text-align: center; margin-bottom: 4rem; position: relative; z-index: 1; }
+.reviews-headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 600; color: var(--cream); margin-top: 0.5rem; line-height: 1.15; }
+.reviews-wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; position: relative; z-index: 1; }
+.review-card { background: rgba(245, 237, 214, 0.04); border: 1px solid rgba(200, 134, 10, 0.12); padding: 2rem; position: relative; overflow: hidden; transition: border-color 0.3s ease, background 0.3s ease; }
+.review-card:hover { border-color: rgba(200, 134, 10, 0.35); background: rgba(245, 237, 214, 0.07); }
+.review-card.featured { grid-column: span 2; background: rgba(123, 28, 46, 0.2); border-color: rgba(123, 28, 46, 0.4); }
+.review-card.accent { background: rgba(45, 90, 39, 0.2); border-color: rgba(45, 90, 39, 0.35); }
+.review-card.wide { grid-column: span 2; }
+.review-quote-mark { font-family: 'Cormorant Garamond', serif; font-size: 5rem; color: var(--saffron); opacity: 0.25; line-height: 0.8; margin-bottom: 0.5rem; display: block; }
+.review-text { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--cream); line-height: 1.7; margin-bottom: 1.5rem; font-size: 1.05rem; }
+.review-card.featured .review-text { font-size: 1.35rem; }
+.review-highlight { background: linear-gradient(135deg, rgba(200, 134, 10, 0.25), rgba(200, 134, 10, 0.1)); color: var(--saffron-pale); padding: 0.1em 0.3em; border-radius: 2px; font-style: normal; font-weight: 600; }
+.review-footer { display: flex; align-items: center; gap: 1rem; }
+.review-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 600; color: var(--cream); background: var(--saffron); flex-shrink: 0; }
+.review-name { font-size: 0.875rem; font-weight: 600; color: var(--cream); opacity: 0.9; }
+.review-stars { font-size: 0.75rem; color: var(--saffron); letter-spacing: 0.1em; }
+
+/* PROCESS */
+#process { background: var(--cream); padding: 6rem 0; overflow: hidden; position: relative; }
+.process-header { text-align: center; margin-bottom: 5rem; }
+.process-headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 600; color: var(--ink); margin-top: 0.5rem; line-height: 1.1; }
+.process-headline em { font-style: italic; color: var(--maroon); }
+.process-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; }
+.process-flow::before { content: ''; position: absolute; top: 50px; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, var(--saffron), var(--maroon), var(--leaf), var(--saffron)); z-index: 0; }
+.process-step { text-align: center; padding: 0 1.5rem; position: relative; z-index: 1; }
+.process-step:nth-child(even) { padding-top: 3rem; }
+.process-node { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 1.5rem; position: relative; transition: transform 0.3s ease; }
+.process-step:hover .process-node { transform: scale(1.1); }
+.n1 { background: var(--saffron); box-shadow: 0 4px 20px rgba(200, 134, 10, 0.4); }
+.n2 { background: var(--leaf); box-shadow: 0 4px 20px rgba(45, 90, 39, 0.4); }
+.n3 { background: var(--maroon); box-shadow: 0 4px 20px rgba(123, 28, 46, 0.4); }
+.n4 { background: var(--ink); border: 2px solid var(--saffron); box-shadow: 0 4px 20px rgba(200, 134, 10, 0.25); }
+.n5 { background: linear-gradient(135deg, var(--saffron), var(--maroon)); box-shadow: 0 4px 20px rgba(200, 134, 10, 0.3); }
+.process-step-num { font-family: 'Cormorant Garamond', serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; color: var(--saffron); margin-bottom: 0.5rem; text-transform: uppercase; }
+.process-step-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--ink); margin-bottom: 0.5rem; }
+.process-step-desc { font-size: 0.8rem; color: var(--ink-soft); opacity: 0.65; line-height: 1.6; }
+
+/* CONTACT */
+#contact { background: var(--leaf-dark); padding: 6rem 0; position: relative; overflow: hidden; }
+.contact-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 80% 20%, rgba(200, 134, 10, 0.12) 0%, transparent 50%), radial-gradient(ellipse at 20% 80%, rgba(123, 28, 46, 0.15) 0%, transparent 40%); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; position: relative; z-index: 1; }
+.contact-headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 600; color: var(--cream); line-height: 1.15; margin-bottom: 1.25rem; margin-top: 0.5rem; }
+.contact-headline em { font-style: italic; color: var(--saffron); }
+.contact-body { font-size: 1rem; color: rgba(245, 237, 214, 0.65); line-height: 1.8; margin-bottom: 2.5rem; }
+.contact-details { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+.contact-detail { display: flex; align-items: center; gap: 1rem; font-size: 0.9rem; color: rgba(245, 237, 214, 0.75); }
+.contact-detail-icon { width: 40px; height: 40px; background: rgba(200, 134, 10, 0.15); border: 1px solid rgba(200, 134, 10, 0.25); border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+.contact-detail strong { display: block; color: var(--cream); font-weight: 600; }
+.whatsapp-cta { display: inline-flex; align-items: center; gap: 0.75rem; background: #25D366; color: white; padding: 1rem 1.75rem; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 1rem; text-decoration: none; border-radius: 2px; transition: background 0.3s ease, transform 0.2s ease; }
+.whatsapp-cta:hover { background: #1DA855; transform: translateY(-2px); }
+.map-placeholder { height: 200px; background: rgba(45, 90, 39, 0.2); border: 1px solid rgba(45, 90, 39, 0.3); display: flex; align-items: center; justify-content: center; margin-top: 2rem; position: relative; overflow: hidden; }
+.map-placeholder::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(45, 90, 39, 0.05) 10px, rgba(45, 90, 39, 0.05) 11px); }
+.map-text { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: rgba(245, 237, 214, 0.4); text-align: center; position: relative; z-index: 1; }
+.contact-form { background: rgba(245, 237, 214, 0.04); border: 1px solid rgba(200, 134, 10, 0.15); padding: 2.5rem; }
+.form-title { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; font-weight: 600; color: var(--cream); margin-bottom: 1.75rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.form-group { margin-bottom: 1rem; }
+.form-label { display: block; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245, 237, 214, 0.5); margin-bottom: 0.5rem; font-weight: 500; }
+.form-input, .form-select, .form-textarea { width: 100%; background: rgba(245, 237, 214, 0.06); border: 1px solid rgba(200, 134, 10, 0.15); border-radius: 2px; padding: 0.75rem 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--cream); transition: border-color 0.3s ease; outline: none; }
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--saffron); }
+.form-select { cursor: pointer; -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C8860A' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; }
+.form-select option { background: var(--ink); color: var(--cream); }
+.form-textarea { resize: vertical; min-height: 100px; }
+.form-submit { width: 100%; background: var(--saffron); color: var(--ink); border: none; padding: 1rem; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.05em; cursor: pointer; transition: background 0.3s ease, transform 0.2s ease; text-transform: uppercase; }
+.form-submit:hover { background: var(--saffron-light); transform: translateY(-1px); }
+.form-success { display: none; text-align: center; padding: 2rem; }
+.form-success.show { display: block; }
+.form-success-icon { font-size: 3rem; margin-bottom: 1rem; }
+.form-success-title { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; font-weight: 600; color: var(--cream); margin-bottom: 0.5rem; }
+.form-success-text { font-size: 0.9rem; color: rgba(245, 237, 214, 0.6); }
+
+/* FOOTER */
+footer { background: var(--ink); color: var(--cream); position: relative; overflow: hidden; }
+.footer-border { height: 4px; background: linear-gradient(90deg, var(--maroon), var(--saffron), var(--leaf), var(--saffron), var(--maroon)); }
+.footer-kasavu { height: 18px; background: repeating-linear-gradient(90deg, var(--saffron) 0px, var(--saffron) 3px, var(--ink-soft) 3px, var(--ink-soft) 8px, var(--saffron) 8px, var(--saffron) 11px, var(--ink-soft) 11px, var(--ink-soft) 20px); opacity: 0.3; }
+.footer-main { padding: 4rem 1.5rem 2rem; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; }
+.footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--cream); margin-bottom: 0.5rem; }
+.footer-logo span { color: var(--saffron); }
+.footer-tagline { font-size: 0.8rem; color: rgba(245, 237, 214, 0.45); font-style: italic; font-family: 'Cormorant Garamond', serif; margin-bottom: 1.5rem; line-height: 1.5; }
+.footer-social { display: flex; gap: 0.75rem; }
+.social-link { width: 36px; height: 36px; border: 1px solid rgba(200, 134, 10, 0.25); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 0.9rem; color: rgba(245, 237, 214, 0.5); transition: all 0.3s ease; }
+.social-link:hover { border-color: var(--saffron); color: var(--saffron); background: rgba(200, 134, 10, 0.1); }
+.footer-col-title { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--saffron); margin-bottom: 1.25rem; font-weight: 600; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-links a { color: rgba(245, 237, 214, 0.5); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+.footer-links a:hover { color: var(--cream); }
+.footer-bottom { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(200, 134, 10, 0.1); font-size: 0.8rem; color: rgba(245, 237, 214, 0.35); }
+
+/* FLOATING WHATSAPP */
+.float-wa { position: fixed; bottom: 2rem; right: 2rem; z-index: 200; display: flex; align-items: center; gap: 0.75rem; background: #25D366; color: white; padding: 0.875rem 1.5rem; border-radius: 50px; text-decoration: none; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.9rem; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); transition: all 0.3s ease; animation: waPulse 3s ease-in-out infinite; }
+.float-wa:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5); }
+@keyframes waPulse { 0%, 100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); } 50% { box-shadow: 0 4px 30px rgba(37, 211, 102, 0.7); } }
+.float-wa .wa-label { display: none; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .service-card-wide { grid-column: span 2; }
+  .menu-spread { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .why-left { position: static; }
+  .payasam-hero { grid-template-columns: 1fr; padding: 3rem 2rem; }
+  .payasam-illustration { height: 200px; }
+  .footer-main { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .hero-stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .services-grid { grid-template-columns: 1fr; }
+  .service-card-wide { grid-column: 1; grid-template-columns: 1fr; }
+  .reviews-wall { grid-template-columns: 1fr; }
+  .review-card.featured, .review-card.wide { grid-column: 1; }
+  .process-flow { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .process-flow::before { display: none; }
+  .process-step:nth-child(even) { padding-top: 0; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .float-wa .wa-label { display: inline; }
+  .float-wa { bottom: 1.5rem; right: 1rem; left: 1rem; justify-content: center; border-radius: 50px; }
+  .hygiene-pledge { flex-direction: column; text-align: center; }
+  .menu-spread { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .hero-stat { border-right: none; border-bottom: 1px solid rgba(200, 134, 10, 0.15); }
+  .menu-spread { grid-template-columns: 1fr; }
+  .process-flow { grid-template-columns: 1fr; }
+  .footer-main { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/919876543210?text=Hi%20Priyam%20Events!%20I%27d%20like%20to%20enquire%20about%20your%20services." class="float-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  <span class="wa-label">Chat on WhatsApp</span>
+</a>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Priyam <span>Events</span></a>
+  <ul class="nav-links">
+    <li><a href="#why">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#food">Food</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="nav-hamburger" id="hamburger" role="button" tabindex="0" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigation menu">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+  <a href="#why" onclick="closeMobileMenu()">About</a>
+  <a href="#services" onclick="closeMobileMenu()">Services</a>
+  <a href="#food" onclick="closeMobileMenu()">Food</a>
+  <a href="#reviews" onclick="closeMobileMenu()">Reviews</a>
+  <a href="#contact" onclick="closeMobileMenu()">Book Now</a>
+</div>
+
+<!-- ====== HERO ====== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-leaves">
+    <div class="leaf-shape"></div>
+    <div class="leaf-shape"></div>
+    <div class="leaf-shape"></div>
+  </div>
+  <div class="particles" id="particles"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Malappuram, Kerala &mdash; Est. 2018</p>
+    <h1 class="hero-headline">
+      Every Dish.<br>
+      Every <span class="gold-word">Detail.</span><br>
+      Every Memory.
+    </h1>
+    <p class="hero-sub">
+      From intimate engagements to grand weddings &mdash; Priyam Events brings
+      <strong>authentic Kerala hospitality</strong> to your most cherished celebrations.
+      Famous for our <strong>Paalada Payasam</strong> and a feast that guests never forget.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">
+        Plan Your Event
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#services" class="btn-secondary">See Our Work</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stats-inner">
+      <div class="hero-stat">
+        <span class="hero-stat-number">500+</span>
+        <span class="hero-stat-label">Events Served</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-number">8+</span>
+        <span class="hero-stat-label">Years of Love</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-number">&#9733; 5.0</span>
+        <span class="hero-stat-label">Google Rating</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-number">#1</span>
+        <span class="hero-stat-label">Malappuram&rsquo;s Best</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ====== WHY PRIYAM ====== -->
+<section id="why">
+  <div class="section-container">
+    <div class="why-grid">
+      <div class="why-left reveal-left">
+        <p class="section-label">Why Choose Us</p>
+        <h2 class="why-headline">Not just caterers.<br><em>Family, serving family.</em></h2>
+        <p class="why-body">In Malappuram, celebrations are sacred. Food isn&rsquo;t just sustenance &mdash; it&rsquo;s love, expressed through brass vessels and banana leaves, through recipes passed down generations. Priyam Events was born from this understanding. We don&rsquo;t just manage events. We become part of them.</p>
+        <div class="pull-quote">
+          <p class="pull-quote-text">&ldquo;Clean kitchen, tasty food, polite behavior, affordable price &mdash; that&rsquo;s Priyam!&rdquo;</p>
+          <p class="pull-quote-attr">&mdash; Manilal Lal, Customer</p>
+        </div>
+        <div class="signature-badge">
+          <p class="signature-eyebrow">Our Signature</p>
+          <p class="signature-name">Paalada Payasam</p>
+          <p class="signature-desc">The dessert that keeps guests talking for days. Crafted from a traditional Kerala recipe &mdash; rich, creamy, deeply authentic. Once you taste it, you&rsquo;ll be completely addicted.</p>
+        </div>
+      </div>
+      <div class="why-right">
+        <div class="stat-editorial">
+          <div class="stat-item reveal" style="transition-delay:0.1s">
+            <span class="stat-num">500+</span>
+            <div class="stat-desc">
+              <p class="stat-title">Events Brought to Life</p>
+              <p class="stat-text">From small engagement ceremonies to grand 2000-guest weddings across Malappuram and beyond. Each one treated as our first.</p>
+            </div>
+          </div>
+          <div class="stat-item reveal" style="transition-delay:0.2s">
+            <span class="stat-num">&#9733;5</span>
+            <div class="stat-desc">
+              <p class="stat-title">Consistently 5-Star Rated</p>
+              <p class="stat-text">Not by a panel of judges &mdash; by the families who entrusted their most important days to us. Real reviews. Real praise.</p>
+            </div>
+          </div>
+          <div class="stat-item reveal" style="transition-delay:0.3s">
+            <span class="stat-num">0</span>
+            <div class="stat-desc">
+              <p class="stat-title">Compromises on Hygiene</p>
+              <p class="stat-text">Our kitchen is clean, inspected, and a point of pride. No shortcuts. No compromise. The freshest ingredients, handled with care.</p>
+            </div>
+          </div>
+          <div class="stat-item reveal" style="transition-delay:0.4s">
+            <span class="stat-num">&#8734;</span>
+            <div class="stat-desc">
+              <p class="stat-title">Warmth in Every Serving</p>
+              <p class="stat-text">Our staff are trained not just in service, but in hospitality &mdash; the Kerala way. Polite, prompt, and genuinely caring.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KOLAM DIVIDER -->
+<div style="background: var(--cream); padding: 0 1.5rem;">
+  <div class="kolam-divider" style="max-width:1200px; margin:0 auto;">
+    <div class="kolam-center">
+      <div class="kolam-diamond"></div>
+      <div class="kolam-circle"></div>
+      <svg width="28" height="36" viewBox="0 0 28 36" fill="none">
+        <ellipse cx="14" cy="34" rx="8" ry="2" fill="#C8860A" opacity="0.4"/>
+        <rect x="12.5" y="22" width="3" height="12" rx="1.5" fill="#C8860A"/>
+        <path d="M6 22 Q14 8 22 22 Q18 24 14 24 Q10 24 6 22Z" fill="#C8860A" opacity="0.7"/>
+        <ellipse cx="14" cy="9" rx="2.5" ry="4" fill="#F5C84A" opacity="0.8"/>
+        <ellipse cx="14" cy="7" rx="1.5" ry="3" fill="#FFEDA0">
+          <animate attributeName="ry" values="3;4;3" dur="2s" repeatCount="indefinite"/>
+        </ellipse>
+      </svg>
+      <div class="kolam-circle"></div>
+      <div class="kolam-diamond"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== SERVICES ====== -->
+<section id="services">
+  <div class="services-bg-pattern"></div>
+  <div class="section-container">
+    <div class="services-header reveal">
+      <p class="section-label" style="justify-content:center">What We Do</p>
+      <h2 class="services-headline">Everything your event <em>deserves.</em></h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal" style="transition-delay:0.1s">
+        <span class="service-number">01</span>
+        <span class="service-icon">&#127800;</span>
+        <h3 class="service-title">Wedding Catering</h3>
+        <p class="service-desc">A full-day Kerala feast &mdash; from morning tea and snacks through the grand sadya lunch and evening desserts. We handle every course, every guest, every second of your reception.</p>
+        <span class="service-tag">Full-Day Service</span>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.2s">
+        <span class="service-number">02</span>
+        <span class="service-icon">&#128141;</span>
+        <h3 class="service-title">Engagement Functions</h3>
+        <p class="service-desc">Intimate, elegant, personal. Your engagement marks the beginning of forever &mdash; we make sure the food and atmosphere are equally unforgettable. Catering and setup, both.</p>
+        <span class="service-tag">Intimate Scale</span>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.3s">
+        <span class="service-number">03</span>
+        <span class="service-icon">&#127970;</span>
+        <h3 class="service-title">Corporate &amp; Conference Events</h3>
+        <p class="service-desc">Professional catering for corporate gatherings, conferences, and institutional events. Consistent quality, prompt service, clean setup &mdash; everything a professional event demands.</p>
+        <span class="service-tag">Professional Scale</span>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.1s">
+        <span class="service-number">04</span>
+        <span class="service-icon">&#9981;&#65039;</span>
+        <h3 class="service-title">Pandal &amp; Venue Setup</h3>
+        <p class="service-desc">Tent arrangements, seating, d&eacute;cor, and stage setup that transform any outdoor space into a celebration venue. We know what works in Kerala&rsquo;s climate and culture.</p>
+        <span class="service-tag">Venue Transformation</span>
+      </div>
+      <div class="service-card service-card-wide reveal" style="transition-delay:0.2s">
+        <span class="service-number" style="font-size:6rem;color:rgba(200,134,10,0.08);flex-shrink:0;">05</span>
+        <div>
+          <span class="service-icon">&#127919;</span>
+          <h3 class="service-title">End-to-End Event Management</h3>
+          <p class="service-desc" style="max-width:600px">From the moment you reach out to the last guest leaving &mdash; we handle it all. Consultation, planning, vendor coordination, catering, setup, and day-of management. As Jishnu said: <em style="color:rgba(245,237,214,0.5)">&ldquo;They ensured every detail was perfect. Highly recommended for stress-free, memorable events.&rdquo;</em></p>
+          <span class="service-tag">Complete Package</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOD ====== -->
+<section id="food">
+  <div class="section-container">
+    <div class="food-header reveal">
+      <p class="section-label" style="justify-content:center">The Heart of Priyam</p>
+      <h2 class="food-headline">Food isn&rsquo;t just served here.<br>It&rsquo;s <strong>celebrated.</strong></h2>
+      <p class="food-subhead">In Kerala, a meal is a statement of love. Every dish we serve carries the weight of tradition, the warmth of a family kitchen, and the precision of professional mastery.</p>
+    </div>
+
+    <!-- Paalada Payasam hero -->
+    <div class="payasam-hero reveal">
+      <div class="payasam-illustration">
+        <div class="payasam-bowl-outer">
+          <div class="payasam-glow"></div>
+          <div class="payasam-plate"></div>
+          <div class="payasam-bowl">
+            <div class="payasam-liquid">
+              <div class="garnish"></div>
+              <div class="garnish"></div>
+              <div class="garnish"></div>
+            </div>
+          </div>
+          <div class="payasam-rim"></div>
+        </div>
+      </div>
+      <div class="payasam-content">
+        <p class="payasam-label">Our Signature Creation</p>
+        <h3 class="payasam-title">
+          Paalada Payasam
+          <em>The dessert Malappuram talks about</em>
+        </h3>
+        <p class="payasam-desc">A slow-cooked, milk-soaked melody of rice ada, condensed milk, and generations of tradition &mdash; served in a brass bowl, warm enough to hold and sweet enough to remember. This isn&rsquo;t just a dessert. It&rsquo;s the last thing your guests will taste and the first thing they&rsquo;ll tell others about.</p>
+        <p class="payasam-review">&ldquo;Their Paalada Payasam is a must-try &mdash; incredibly authentic and absolutely delicious. Once you taste it you&rsquo;ll be completely addicted to its rich, traditional flavor!&rdquo;<br><strong style="color:var(--saffron);font-style:normal;font-size:0.8rem">&mdash; Indira Rajish</strong></p>
+      </div>
+    </div>
+
+    <h3 class="serif reveal" style="font-size:clamp(1.5rem,3vw,2.25rem);font-weight:600;color:var(--ink);margin-bottom:1.5rem;font-style:italic">From Our Signature Spread</h3>
+    <div class="menu-spread">
+      <div class="menu-item reveal" style="transition-delay:0.1s">
+        <div class="menu-badge"></div>
+        <span class="menu-item-emoji">&#127835;</span>
+        <h4 class="menu-item-name">Kerala Sadya</h4>
+        <p class="menu-item-desc">The grand banana-leaf feast &mdash; 20+ side dishes with rice, payar, avial, and more. The complete Kerala experience.</p>
+      </div>
+      <div class="menu-item reveal" style="transition-delay:0.15s">
+        <div class="menu-badge"></div>
+        <span class="menu-item-emoji">&#127842;</span>
+        <h4 class="menu-item-name">Mutton Curry</h4>
+        <p class="menu-item-desc">Slow-cooked in Kerala spices, rich with coconut, fragrant with curry leaves. The kind that brings seconds and requests for the recipe.</p>
+      </div>
+      <div class="menu-item reveal" style="transition-delay:0.2s">
+        <span class="menu-item-emoji">&#129380;</span>
+        <h4 class="menu-item-name">Ela Ada</h4>
+        <p class="menu-item-desc">Rice flour wraps filled with coconut and jaggery, steamed in banana leaves. Sweet, subtle, and utterly traditional Kerala comfort.</p>
+      </div>
+      <div class="menu-item reveal" style="transition-delay:0.25s">
+        <div class="menu-badge"></div>
+        <span class="menu-item-emoji">&#127834;</span>
+        <h4 class="menu-item-name">Biryani (Kerala Style)</h4>
+        <p class="menu-item-desc">Distinctly Kerala &mdash; Kaima rice, whole spices, caramelized onions, and tender meat that falls off the bone.</p>
+      </div>
+      <div class="menu-item reveal" style="transition-delay:0.3s">
+        <span class="menu-item-emoji">&#129368;</span>
+        <h4 class="menu-item-name">Stew with Appam</h4>
+        <p class="menu-item-desc">White coconut milk stew with vegetables or chicken, paired with lacy appam. Kerala mornings done perfectly.</p>
+      </div>
+      <div class="menu-item reveal" style="transition-delay:0.35s">
+        <span class="menu-item-emoji">&#129379;</span>
+        <h4 class="menu-item-name">Snack Spread</h4>
+        <p class="menu-item-desc">Pazham pori, uzhunnu vada, parippu vada, samosa &mdash; a Kerala snack spread that keeps guests at the table.</p>
+      </div>
+      <div class="menu-item reveal" style="transition-delay:0.4s">
+        <span class="menu-item-emoji">&#9749;</span>
+        <h4 class="menu-item-name">Sulaimani Tea</h4>
+        <p class="menu-item-desc">The Malabar tradition &mdash; black tea infused with lime and spices. The perfect ending before the Payasam begins.</p>
+      </div>
+      <div class="menu-item reveal" style="transition-delay:0.45s">
+        <div class="menu-badge"></div>
+        <span class="menu-item-emoji">&#127854;</span>
+        <h4 class="menu-item-name">Paalada Payasam</h4>
+        <p class="menu-item-desc">The one. The legendary. Priyam&rsquo;s signature. Words don&rsquo;t do it justice. You have to taste it to believe it.</p>
+      </div>
+    </div>
+
+    <div class="hygiene-pledge reveal">
+      <div class="hygiene-icon">&#129367;</div>
+      <div>
+        <h4 class="hygiene-title">Our Kitchen. Our Pride.</h4>
+        <p class="hygiene-text">Every meal leaves a clean, inspected kitchen. Fresh ingredients sourced daily, traditional recipes preserved meticulously. We don&rsquo;t just cook &mdash; we take responsibility for every plate that reaches your guests. Hygiene isn&rsquo;t a checkbox for us. It&rsquo;s our standard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== REVIEWS ====== -->
+<section id="reviews">
+  <div class="reviews-bg"></div>
+  <div class="section-container">
+    <div class="reviews-header reveal">
+      <p class="section-label" style="justify-content:center;color:var(--saffron)">What Malappuram Says</p>
+      <h2 class="reviews-headline">The reviews that<br><em style="color:var(--saffron)">make us proud.</em></h2>
+    </div>
+    <div class="reviews-wall">
+      <div class="review-card featured reveal" style="transition-delay:0.1s">
+        <span class="review-quote-mark">&ldquo;</span>
+        <p class="review-text">The food by Priyam Events was absolutely <span class="review-highlight">delicious</span> and a highlight of our wedding &mdash; great taste, excellent presentation, and lovely teamwork. Truly made our <span class="review-highlight">special day even more memorable!</span></p>
+        <div class="review-footer">
+          <div class="review-avatar">V</div>
+          <div><p class="review-name">Vishnu Viswanath K</p><p class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p></div>
+        </div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:0.15s">
+        <span class="review-quote-mark">&ldquo;</span>
+        <p class="review-text">Their Paalada Payasam is a must-try &mdash; incredibly <span class="review-highlight">authentic and absolutely delicious.</span> Once you taste it you&rsquo;ll be completely addicted to its rich, traditional flavor!</p>
+        <div class="review-footer">
+          <div class="review-avatar" style="background:var(--maroon)">I</div>
+          <div><p class="review-name">Indira Rajish</p><p class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p></div>
+        </div>
+      </div>
+      <div class="review-card accent reveal" style="transition-delay:0.2s">
+        <span class="review-quote-mark">&ldquo;</span>
+        <p class="review-text"><span class="review-highlight">Clean kitchen, tasty food, polite behavior, affordable price</span> &mdash; that&rsquo;s Priyam!</p>
+        <div class="review-footer">
+          <div class="review-avatar" style="background:var(--leaf)">M</div>
+          <div><p class="review-name">Manilal Lal</p><p class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p></div>
+        </div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:0.25s">
+        <span class="review-quote-mark">&ldquo;</span>
+        <p class="review-text">Priyam Event Planner handled everything for our wedding, starting from the engagement all the way to the big day. They provided <span class="review-highlight">excellent service throughout,</span> taking care of every detail. The food was of high quality.</p>
+        <div class="review-footer">
+          <div class="review-avatar" style="background:var(--saffron);color:var(--ink)">A</div>
+          <div><p class="review-name">Akhil Mohanan</p><p class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p></div>
+        </div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:0.3s">
+        <span class="review-quote-mark">&ldquo;</span>
+        <p class="review-text">We really enjoyed our function, the food was so tasty. We experienced <span class="review-highlight">quality food, serving and staff,</span> maintaining the hygiene and we had good hospitality also.</p>
+        <div class="review-footer">
+          <div class="review-avatar" style="background:#6B4C2A">R</div>
+          <div><p class="review-name">Rajeev Ram</p><p class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p></div>
+        </div>
+      </div>
+      <div class="review-card accent reveal" style="transition-delay:0.35s">
+        <span class="review-quote-mark">&ldquo;</span>
+        <p class="review-text"><span class="review-highlight">The best is only in Priyam.</span> Whether it&rsquo;s food or service, everyone loves it.</p>
+        <div class="review-footer">
+          <div class="review-avatar" style="background:var(--leaf)">S</div>
+          <div><p class="review-name">Sarath Kp</p><p class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p></div>
+        </div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:0.4s">
+        <span class="review-quote-mark">&ldquo;</span>
+        <p class="review-text">Priyam event management team <span class="review-highlight">exceeded our expectations!</span> Their service was excellent, and they ensured every detail was perfect. Highly recommended for stress-free, memorable events.</p>
+        <div class="review-footer">
+          <div class="review-avatar" style="background:var(--maroon)">J</div>
+          <div><p class="review-name">Jishnu</p><p class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p></div>
+        </div>
+      </div>
+      <div class="review-card wide reveal" style="transition-delay:0.45s">
+        <span class="review-quote-mark">&ldquo;</span>
+        <p class="review-text" style="font-size:1.15rem">Rates are reasonable. Food was tasty and the serving size was <span class="review-highlight">ample.</span> Polite staff and prompt service. Truly <span class="review-highlight">value for money.</span></p>
+        <div class="review-footer">
+          <div class="review-avatar" style="background:#5A7A2A">P</div>
+          <div><p class="review-name">Prabha</p><p class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PROCESS ====== -->
+<section id="process">
+  <div class="section-container">
+    <div class="process-header reveal">
+      <p class="section-label" style="justify-content:center">How It Works</p>
+      <h2 class="process-headline">Your event, <em>told as a story.</em></h2>
+    </div>
+    <div class="process-flow">
+      <div class="process-step reveal" style="transition-delay:0.1s">
+        <div class="process-node n1">&#9749;</div>
+        <p class="process-step-num">Step 01</p>
+        <h4 class="process-step-title">Consultation</h4>
+        <p class="process-step-desc">A warm conversation over phone or in person. We listen to your vision, your family&rsquo;s preferences, and your budget &mdash; without judgment.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:0.2s">
+        <div class="process-node n2">&#128203;</div>
+        <p class="process-step-num">Step 02</p>
+        <h4 class="process-step-title">Custom Planning</h4>
+        <p class="process-step-desc">We craft a menu and event plan specifically for you. Every dish chosen with purpose. Every detail considered. Nothing generic.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:0.3s">
+        <div class="process-node n3">&#9981;&#65039;</div>
+        <p class="process-step-num">Step 03</p>
+        <h4 class="process-step-title">Setup &amp; Prep</h4>
+        <p class="process-step-desc">Pandal, venue, d&eacute;cor, kitchen setup &mdash; all handled by our team. You won&rsquo;t need to coordinate with vendors. We have it covered.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:0.4s">
+        <div class="process-node n4">&#10024;</div>
+        <p class="process-step-num">Step 04</p>
+        <h4 class="process-step-title">The Big Day</h4>
+        <p class="process-step-desc">We arrive early, we leave late. Our staff manages every serving, every course, every special moment. You focus on your guests.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:0.5s">
+        <div class="process-node n5">&#127769;</div>
+        <p class="process-step-num">Step 05</p>
+        <h4 class="process-step-title">Memories Made</h4>
+        <p class="process-step-desc">Long after the event ends, the food is what they&rsquo;ll remember. And remember. And tell others about. That&rsquo;s the Priyam promise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CONTACT ====== -->
+<section id="contact">
+  <div class="contact-bg"></div>
+  <div class="section-container">
+    <div class="contact-grid">
+      <div class="reveal-left">
+        <p class="section-label" style="color:var(--saffron)">Get In Touch</p>
+        <h2 class="contact-headline">Let&rsquo;s make something<br><em>beautiful together.</em></h2>
+        <p class="contact-body">Every great celebration starts with a conversation. Tell us about your event, your people, and your vision. We&rsquo;ll handle everything else &mdash; with love, precision, and our famous Paalada Payasam.</p>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <div class="contact-detail-icon">&#128205;</div>
+            <div><strong>Our Location</strong>Malappuram District, Kerala, India</div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">&#128222;</div>
+            <div><strong>Call / WhatsApp</strong>Available 9am &ndash; 9pm, 7 days a week</div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">&#128197;</div>
+            <div><strong>Bookings</strong>Available year-round &mdash; book early for wedding season</div>
+          </div>
+        </div>
+        <a href="https://wa.me/919876543210?text=Hi%20Priyam%20Events!%20I%27d%20like%20to%20enquire%20about%20your%20services." class="whatsapp-cta" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Chat on WhatsApp Now
+        </a>
+        <div class="map-placeholder">
+          <div class="map-text">&#128205; Malappuram, Kerala<br><small style="opacity:0.6;font-size:0.75rem">Google Maps integration available</small></div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="contact-form">
+          <h3 class="form-title">Send Us an Enquiry</h3>
+          <form id="bookingForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="name">Your Name</label>
+                <input type="text" id="name" class="form-input" placeholder="Your full name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone / WhatsApp</label>
+                <input type="tel" id="phone" class="form-input" placeholder="+91 XXXXX XXXXX" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="event-type">Event Type</label>
+              <select id="event-type" class="form-select" required>
+                <option value="" disabled selected>Select event type</option>
+                <option>Wedding Catering</option>
+                <option>Engagement Function</option>
+                <option>Corporate / Conference Event</option>
+                <option>Pandal &amp; Venue Setup</option>
+                <option>End-to-End Event Management</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="event-date">Event Date</label>
+                <input type="date" id="event-date" class="form-input" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="guests">Approximate Guests</label>
+                <select id="guests" class="form-select">
+                  <option value="" disabled selected>Guest count</option>
+                  <option>Under 100</option>
+                  <option>100 &ndash; 300</option>
+                  <option>300 &ndash; 600</option>
+                  <option>600 &ndash; 1000</option>
+                  <option>1000 &ndash; 2000</option>
+                  <option>2000+</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="message">Tell Us More</label>
+              <textarea id="message" class="form-textarea" placeholder="Any special requirements, dietary preferences, venue details..."></textarea>
+            </div>
+            <button type="submit" class="form-submit">Send Enquiry &rarr;</button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            <div class="form-success-icon">&#127882;</div>
+            <h4 class="form-success-title">Enquiry Received!</h4>
+            <p class="form-success-text">We&rsquo;ll reach out on WhatsApp within a few hours. Get ready to plan something wonderful.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="footer-border"></div>
+  <div class="footer-kasavu"></div>
+  <div class="footer-main">
+    <div>
+      <div class="footer-logo">Priyam <span>Events</span></div>
+      <p class="footer-tagline">Crafted with love in Malappuram since 2018.<br>Every celebration, served from the heart.</p>
+      <div class="footer-social">
+        <a href="#" class="social-link" aria-label="Facebook">f</a>
+        <a href="#" class="social-link" aria-label="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://wa.me/919876543210" class="social-link" aria-label="WhatsApp">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">Services</p>
+      <ul class="footer-links">
+        <li><a href="#services">Wedding Catering</a></li>
+        <li><a href="#services">Engagement Functions</a></li>
+        <li><a href="#services">Corporate Events</a></li>
+        <li><a href="#services">Pandal Setup</a></li>
+        <li><a href="#services">Full Management</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Company</p>
+      <ul class="footer-links">
+        <li><a href="#why">About Priyam</a></li>
+        <li><a href="#food">Our Food</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Reach Us</p>
+      <ul class="footer-links" style="gap:0.75rem">
+        <li style="color:rgba(245,237,214,0.5);font-size:0.875rem">&#128205; Malappuram, Kerala</li>
+        <li style="color:rgba(245,237,214,0.5);font-size:0.875rem">&#128222; Call for enquiries</li>
+        <li style="color:rgba(245,237,214,0.5);font-size:0.875rem">&#128172; WhatsApp preferred</li>
+        <li style="color:rgba(245,237,214,0.5);font-size:0.875rem">&#128336; 9am &ndash; 9pm daily</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2024 Priyam Events Planner. All rights reserved.</p>
+    <p>Crafted with love in Malappuram, Kerala &#129612;</p>
+  </div>
+</footer>
+
+<script>
+// NAV SCROLL
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// HAMBURGER
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  mobileMenu.classList.add('open');
+  document.body.style.overflow = 'hidden';
+});
+document.getElementById('mobileClose').addEventListener('click', closeMobileMenu);
+function closeMobileMenu() {
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// PARTICLES
+(function() {
+  const container = document.getElementById('particles');
+  const colors = ['rgba(200,134,10,0.7)','rgba(245,200,74,0.6)','rgba(45,90,39,0.5)','rgba(123,28,46,0.5)','rgba(200,134,10,0.4)'];
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = [3,4,5,6][Math.floor(Math.random()*4)];
+    p.style.cssText = `width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*5)]};left:${Math.random()*100}%;bottom:${Math.random()*20}%;animation-duration:${8+Math.random()*12}s;animation-delay:${Math.random()*10}s;`;
+    container.appendChild(p);
+  }
+})();
+
+// SCROLL REVEAL
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObserver.observe(el));
+
+// FORM SUBMIT
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('bookingForm').style.display = 'none';
+  document.getElementById('formSuccess').classList.add('show');
+}
+</script>
+</body>
+</html>
